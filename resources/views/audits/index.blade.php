@@ -82,6 +82,31 @@
                                             'class' => 'bg-orange-500',
                                         ],
 
+                                        'RECURSO_SCANNER_STOCK_AGREGADO' => [
+                                            'label' => 'Stock agregado',
+                                            'class' => 'bg-green-600',
+                                        ],
+                                        
+                                        'RECURSO_STOCK_AGREGADO' => [
+                                            'label' => 'Stock agregado',
+                                            'class' => 'bg-green-600',
+                                        ],
+
+                                        'RECURSOS_ASIGNACION' => [
+                                            'label' => 'Recurso asignado',
+                                            'class' => 'bg-blue-600',
+                                        ],
+
+                                        'RECURSOS_RETIRO' => [
+                                            'label' => 'Stock descontado',
+                                            'class' => 'bg-red-600',
+                                        ],
+                                        
+                                        'RECURSO_CREADO' => [
+                                            'label' => 'Recurso creado',
+                                            'class' => 'bg-purple-600',
+                                        ],
+
                                         'SUMINISTRO_DESACTIVADO' => [
                                             'label' => 'Suministro desactivado',
                                             'class' => 'bg-red-600',

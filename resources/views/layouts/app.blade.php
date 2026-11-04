@@ -52,18 +52,18 @@
                 }
             </style>
         </div>
-    <script>
+        <script>
             const savedTheme = localStorage.getItem('theme');
 
             if (savedTheme === 'dark') {
-
                 document.documentElement.classList.add('dark');
-
             } else {
-
                 document.documentElement.classList.remove('dark');
-
             }
         </script>
+
+        {{-- Scripts adicionales de cada vista --}}
+        @stack('scripts')
+
     </body>
 </html>

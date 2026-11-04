@@ -22,6 +22,10 @@ use App\Http\Controllers\RadioFrequencyController;
 use App\Http\Controllers\DvrController;
 use App\Http\Controllers\DocumentCategoryController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\ResourceController;
+use App\Http\Controllers\InventoryScannerController;
+use App\Http\Controllers\ResourceAssignmentController;
+use App\Http\Controllers\CostCenterController;
 
 Route::get('/', function () {
     if (Auth::check()) {
@@ -83,7 +87,7 @@ Route::middleware('auth')->group(function () {
             ->name('ip-addresses.print-pdf');
         /*
         |--------------------------------------------------------------------------
-        | Módulo de suministros de impresoras
+        | Módulo de Stock: Anexo suministros de impresoras
         |--------------------------------------------------------------------------
         */
         Route::get('/supplies', [SupplyController::class, 'index'])
@@ -111,6 +115,55 @@ Route::middleware('auth')->group(function () {
         Route::post('/supplies/scanner/keep-alive', function () {
             return response()->json(['success' => true]);})
             ->name('supplies.scanner.keepalive');
+        /*
+        |--------------------------------------------------------------------------
+        | Módulo de Stock: Anexo Recursos de TI
+        |--------------------------------------------------------------------------
+        */
+        Route::get('/resources',[ResourceController::class, 'index'])
+            ->name('resources.index');
+        Route::get('/resources/create', [ResourceController::class, 'create'])
+            ->name('resources.create');
+        Route::get('/resources/{resource}/edit', [ResourceController::class, 'edit'])
+            ->name('resources.edit');
+        Route::put('/resources/{resource}', [ResourceController::class, 'update'])
+            ->name('resources.update');
+        Route::post('/resources', [ResourceController::class, 'store'])
+            ->name('resources.store');
+        Route::post('/resources/{resource}/add',[ResourceController::class, 'addStock'])
+            ->name('resources.add');
+        Route::post('/resources/{resource}/remove',[ResourceController::class, 'removeStock'])
+            ->name('resources.remove');
+        Route::delete('/resources/{resource}', [ResourceController::class, 'destroy'])
+            ->name('resources.destroy');
+        Route::post('/scanner/find', [InventoryScannerController::class, 'findByBarcode'])
+            ->name('scanner.find');
+        Route::post('/scanner/process', [InventoryScannerController::class, 'processMovement'])
+            ->name('scanner.process');
+        Route::get('/resource-assignments/history', [ ResourceAssignmentController::class, 'history'])
+            ->name('resource-assignments.history');
+        Route::get('/resource-assignments/reports', [ ResourceAssignmentController::class, 'reports'])
+            ->name('resource-assignments.reports');
+        Route::get('/resource-assignments/reports/pdf', [ResourceAssignmentController::class, 'exportPdf'])
+            ->name('resource-assignments.reports.pdf');
+        Route::get('/resource-assignments/reports/excel', [ResourceAssignmentController::class, 'exportExcel'])
+            ->name('resource-assignments.reports.excel');
+        // Asignaciones de Recursos TI
+        Route::prefix('resource-assignments')
+            ->name('resource-assignments.')
+            ->controller(ResourceAssignmentController::class)
+            ->group(function () {
+
+                Route::get('/', 'index')
+                    ->name('index');
+
+                Route::get('/{withdrawal}', 'show')
+                    ->name('show');
+
+                Route::post('/{withdrawal}', 'store')
+                    ->name('store');
+            });
+        
         /*
         |--------------------------------------------------------------------------
         | Módulo de dispositivos
@@ -187,6 +240,19 @@ Route::middleware('auth')->group(function () {
         |--------------------------------------------------------------------------
         */
         Route::middleware(['superadmin'])->group(function () {
+            // Centros de costo / Empresas         
+            Route::get('/cost-centers', [CostCenterController::class, 'index'])
+                ->name('cost-centers.index');
+
+            Route::post('/cost-centers', [CostCenterController::class, 'store'])
+                ->name('cost-centers.store');
+
+            Route::put('/cost-centers/{costCenter}', [CostCenterController::class, 'update'])
+                ->name('cost-centers.update');
+
+            Route::delete('/cost-centers/{costCenter}', [CostCenterController::class, 'destroy'])
+                ->name('cost-centers.destroy');
+        
             /*
             |--------------------------------------------------------------------------
             | Sucursales

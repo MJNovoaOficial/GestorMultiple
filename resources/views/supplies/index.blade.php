@@ -1,19 +1,14 @@
 <x-app-layout>
-
     <div class="space-y-6">
-
         {{-- Header --}}
         <div class="flex items-center justify-between">
-
             <div>
-
                 <h1 class="
                     text-3xl font-bold
                     text-slate-900 dark:text-white
                 ">
                     Gestión de Suministros
                 </h1>
-
                 <p class="
                     mt-2
                     text-slate-600 dark:text-slate-400
@@ -21,9 +16,7 @@
                     Administra inventario y stock de
                     suministros de impresoras.
                 </p>
-
             </div>
-
             <a
                 href="{{ route('supplies.create') }}"
                 class="
@@ -37,9 +30,7 @@
             >
                 Registrar
             </a>
-
         </div>
-
         {{-- Search --}}
         <div class="
             bg-white dark:bg-[#111827]
@@ -47,7 +38,6 @@
             rounded-2xl
             p-5
         ">
-
             <input
                 type="text"
                 id="globalSearch"
@@ -66,9 +56,7 @@
                     focus:outline-none
                 "
             >
-
         </div>
-
         {{-- Table + Modal --}}
         <div
             x-data="{
@@ -78,7 +66,6 @@
                 modalTitle: '',
             }"
         >
-
             {{-- Table --}}
             <div class="
                 overflow-x-auto
@@ -88,20 +75,16 @@
                 overflow-y-auto
                 max-h-[70vh]
             ">
-
                 <table class="w-full
                     text-sm
                     text-left
                     text-gray-300
                     bg-slate-100
                     dark:bg-slate-900">
-
                     {{-- Header --}}
                     <thead class="bg-slate-100
                             dark:bg-slate-900">
-
                         <tr>
-
                             <th class="
                                 px-6 py-4
                                 text-center
@@ -114,7 +97,6 @@
                             ">
                                 Marca Impresora
                             </th>
-
                             <th class="
                                 px-6 py-4
                                 text-center
@@ -127,7 +109,6 @@
                             ">
                                 Modelo de impresora
                             </th>
-
                             <th class="
                                 px-6 py-4
                                 text-center
@@ -140,7 +121,6 @@
                             ">
                                 Modelo de Tóner
                             </th>
-
                             <th class="
                                 px-6 py-4
                                 text-center
@@ -153,7 +133,6 @@
                             ">
                                 Cantidad
                             </th>
-
                             <th class="
                                 px-6 py-4
                                 text-center
@@ -166,7 +145,6 @@
                             ">
                                 Estado
                             </th>
-
                             <th class="
                                 px-6 py-4
                                 text-center
@@ -179,7 +157,6 @@
                             ">
                                 Última modificación
                             </th>
-
                             <th class="
                                 px-6 py-4
                                 text-center
@@ -192,18 +169,12 @@
                             ">
                                 Acciones
                             </th>
-
                         </tr>
-
                     </thead>
-
                     {{-- Body --}}
                     <tbody class="divide-y divide-gray-800">
-
                         @forelse($supplies as $supply)
-
                             @php
-
                                 $statusColor =
                                     $supply->quantity <= 0
                                         ? 'bg-red-500'
@@ -213,7 +184,6 @@
                                                 ? 'bg-yellow-500'
                                                 : 'bg-green-500'
                                         );
-
                                 $statusLabel =
                                     $supply->quantity <= 0
                                         ? 'Sin stock'
@@ -223,9 +193,7 @@
                                                 ? 'Stock bajo'
                                                 : 'Disponible'
                                         );
-
                             @endphp
-
                             <tr class="
                                 user-row
                                 border-t
@@ -235,40 +203,34 @@
                                 dark:hover:bg-slate-900/50
                                 transition
                             ">
-
                                 <td class="
                                     px-6 py-4 text-center
                                     text-sm font-medium text-slate-900 dark:text-white
                                 ">
                                     {{ $supply->brand }}
                                 </td>
-
                                 <td class="
                                     px-6 py-4 text-center
                                     text-sm font-medium text-slate-900 dark:text-white
                                 ">
                                     {{ $supply->printer_model }}
                                 </td>
-
                                 <td class="
                                     px-6 py-4 text-center
                                     text-sm font-medium text-slate-900 dark:text-white
                                 ">
                                     {{ $supply->supply_type }}
                                 </td>
-
                                 <td class="
                                     px-6 py-4 text-center
                                     text-sm font-medium text-slate-900 dark:text-white
                                 ">
                                     {{ $supply->quantity }}
                                 </td>
-
                                 <td class="
                                     px-6 py-4 text-center
                                     text-sm font-medium text-slate-900 dark:text-white
                                 ">
-
                                     <span class="
                                         inline-flex items-center
                                         px-3 py-1
@@ -279,28 +241,23 @@
                                     ">
                                         {{ $statusLabel }}
                                     </span>
-
                                 </td>
-
                                 <td class="
                                     px-6 py-4 text-center
                                     text-sm font-medium text-slate-900 dark:text-white
                                 ">
                                     {{ $supply->updated_at->diffForHumans() }}
                                 </td>
-
                                 {{-- Actions --}}
                                 <td class="
                                     px-6 py-4 text-center
                                     text-sm font-medium text-slate-900 dark:text-white
                                 ">
-
                                     <div class="
                                         flex items-center
                                         justify-center
                                         gap-2
                                     ">
-
                                         {{-- AGREGAR --}}
                                         <button
                                             @click="
@@ -321,7 +278,6 @@
                                         >
                                             ⬆
                                         </button>
-
                                         {{-- DESCONTAR --}}
                                         <button
                                             @click="
@@ -342,7 +298,6 @@
                                         >
                                             ⬇
                                         </button>
-
                                         {{-- ELIMINAR --}}
                                         <form
                                             action="{{ route('supplies.destroy', $supply) }}"
@@ -353,10 +308,8 @@
                                                 )
                                             "
                                         >
-
                                             @csrf
                                             @method('DELETE')
-
                                             <button
                                                 type="submit"
                                                 class="
@@ -371,19 +324,12 @@
                                             >
                                                 🗑
                                             </button>
-
                                         </form>
-
                                     </div>
-
                                 </td>
-
                             </tr>
-
                         @empty
-
                             <tr>
-
                                 <td
                                     colspan="7"
                                     class="
@@ -392,21 +338,13 @@
                                         text-slate-500 dark:text-slate-400
                                     "
                                 >
-
                                     No hay suministros registrados.
-
                                 </td>
-
                             </tr>
-
                         @endforelse
-
                     </tbody>
-
                 </table>
-
             </div>
-
             {{-- Modal --}}
             <div
                 x-show="showModal"
@@ -417,7 +355,6 @@
                     bg-black/60
                 "
             >
-
                 <div
                     @click.away="showModal = false"
                     class="
@@ -428,24 +365,19 @@
                         p-6
                     "
                 >
-
                     <h2 class="
                         text-xl font-bold
                         text-slate-900 dark:text-white
                     "
                         x-text="modalTitle"
                     ></h2>
-
                     <form
                         :action="modalAction"
                         method="POST"
                         class="mt-6 space-y-5"
                     >
-
                         @csrf
-
                         <div>
-
                             <label class="
                                 block mb-2
                                 text-sm font-semibold
@@ -453,7 +385,6 @@
                             ">
                                 Cantidad
                             </label>
-
                             <input
                                 type="number"
                                 name="quantity"
@@ -467,13 +398,10 @@
                                     dark:text-white
                                 "
                             >
-
                         </div>
-
                         <div class="
                             flex justify-end gap-3
                         ">
-
                             <button
                                 type="button"
                                 @click="showModal = false"
@@ -486,7 +414,6 @@
                             >
                                 Cancelar
                             </button>
-
                             <button
                                 type="submit"
                                 class="
@@ -502,56 +429,39 @@
                             >
                                 Confirmar
                             </button>
-
                         </div>
-
                     </form>
-
                 </div>
-
             </div>
-
         </div>
-
         {{-- Pagination --}}
         <div>
             {{ $supplies->links() }}
         </div>
-
     </div>
     <script>
-
         const globalSearch =
             document.getElementById(
                 'globalSearch'
             );
-
         globalSearch.addEventListener(
             'input',
             () => {
-
                 const value =
                     globalSearch.value
                         .toLowerCase();
-
                 document
                     .querySelectorAll('.user-row')
                     .forEach(row => {
-
                         const content =
                             row.innerText
                                 .toLowerCase();
-
                         row.style.display =
                             content.includes(value)
                                 ? ''
                                 : 'none';
-
                     });
-
             }
         );
-
     </script>
-
 </x-app-layout>

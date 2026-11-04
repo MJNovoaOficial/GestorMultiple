@@ -203,7 +203,7 @@
 
     </div>
     
-    {{-- Gestión Suministros --}}
+    {{-- Gestión Stock --}}
     <div
         x-data="{
             open: window.location.pathname.includes('supplies')
@@ -228,7 +228,7 @@
 
                 {{-- Icon --}}
                 <span class="font-semibold text-sm tracking-wide">
-                    📦 Gestión de Suministros
+                    📦 Gestión de Stock
                 </span>
 
             </div>
@@ -262,7 +262,6 @@
                 space-y-3
             "
         >
-
             <a
                 href="{{ route('supplies.index') }}"
                 class="
@@ -275,7 +274,18 @@
             >
                 Listado Suministros
             </a>
-
+            <a
+                href="{{ route('resources.index') }}"
+                class="
+                    block px-4 py-2 rounded-xl
+                    text-sm text-gray-300
+                    hover:bg-[#1E293B]
+                    hover:text-white
+                    transition-all duration-200
+                "
+            >
+                Listado Recursos
+            </a>
             <a
                 href="{{ route('supplies.scanner') }}"
                 class="
@@ -288,9 +298,8 @@
             >
                 Movimiento por Escáner
             </a>
-
             <a
-                href="{{ route('supplies.create') }}"
+                href="{{ route('resource-assignments.index') }}"
                 class="
                     block px-4 py-2 rounded-xl
                     text-sm text-gray-300
@@ -299,9 +308,8 @@
                     transition-all duration-200
                 "
             >
-                Registrar Suministro
-            </a>
-
+                Asignación de Recursos
+            </a>         
         </div>
 
     </div>
@@ -513,6 +521,17 @@
                         transition-all duration-200"
                 >
                     Departamentos
+                </a>
+
+                <a
+                    href="{{ route('cost-centers.index') }}"
+                    class="block px-4 py-2 rounded-xl
+                        text-sm text-gray-300
+                        hover:bg-[#1E293B]
+                        hover:text-white
+                        transition-all duration-200"
+                >
+                    Centros de Costo
                 </a>
 
                 <a
