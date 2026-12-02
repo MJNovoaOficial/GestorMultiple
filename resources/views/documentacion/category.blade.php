@@ -4,9 +4,11 @@
             {{-- ENCABEZADO --}}
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
                 <div>
-                    {{-- VOLVER --}}
+                    {{-- VOLVER A CARPETA ANTERIOR --}}
                     <a
-                        href="{{ route('documentacion.index') }}"
+                        href="{{ $category->parent_id
+                            ? route('documentacion.category', $category->parent_id)
+                            : route('documentacion.index') }}"
                         class="
                             inline-flex
                             items-center
@@ -28,9 +30,55 @@
                             class="w-5 h-5 object-contain"
                         >
                         <span>
-                            Volver a documentación
+                            {{ $category->parent
+                                ? 'Volver a ' . $category->parent->name
+                                : 'Volver a documentación' }}
                         </span>
                     </a>
+                    {{-- BREADCRUMB --}}
+                    <nav class="flex flex-wrap items-center gap-2 mt-4 mb-5 text-sm">
+                        {{-- DOCUMENTACIÓN --}}
+                        <a
+                            href="{{ route('documentacion.index') }}"
+                            class="
+                                text-slate-500
+                                dark:text-slate-400
+                                hover:text-blue-500
+                                transition
+                            "
+                        >
+                            Documentación
+                        </a>
+                        {{-- CARPETAS ANTERIORES --}}
+                        @foreach($breadcrumbs as $breadcrumb)
+                            <span class="text-slate-400">
+                                /
+                            </span>
+                            @if(!$loop->last)
+                                <a
+                                    href="{{ route('documentacion.category', $breadcrumb->id) }}"
+                                    class="
+                                        text-slate-500
+                                        dark:text-slate-400
+                                        hover:text-blue-500
+                                        transition
+                                    "
+                                >
+                                    {{ $breadcrumb->name }}
+                                </a>
+                            @else
+                                <span class="
+                                    font-semibold
+                                    text-blue-600
+                                    dark:text-blue-400
+                                ">
+                                    {{ $breadcrumb->name }}
+                                </span>
+
+                            @endif
+                        @endforeach
+                    </nav>
+
                     {{-- CATEGORÍA --}}
                     <div class="flex items-center gap-4">
                         {{-- IMAGEN DE CATEGORÍA --}}

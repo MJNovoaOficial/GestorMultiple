@@ -16,6 +16,22 @@ class DocumentController extends Controller
     public function index(Request $request, DocumentCategory $category)
     {
         $search = $request->input('search');
+        /*
+        |--------------------------------------------------------------------------
+        | CONSTRUIR RUTA DE NAVEGACIÓN (BREADCRUMB)
+        |--------------------------------------------------------------------------
+        */
+
+        $breadcrumbs = collect();
+
+        $currentCategory = $category;
+
+        while ($currentCategory) {
+
+            $breadcrumbs->prepend($currentCategory);
+
+            $currentCategory = $currentCategory->parent;
+        }
 
         // Obtener las subcarpetas de la categoría actual
         $subcategories = $category->children()
@@ -65,7 +81,8 @@ class DocumentController extends Controller
                 'category',
                 'subcategories',
                 'documents',
-                'search'
+                'search',
+                'breadcrumbs'
             )
         );
     }
