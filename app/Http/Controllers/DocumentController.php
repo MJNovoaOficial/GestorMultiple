@@ -36,7 +36,14 @@ class DocumentController extends Controller
         // Obtener las subcarpetas de la categoría actual
         $subcategories = $category->children()
             ->where('is_active', true)
-            ->withCount('documents')
+            ->withCount([
+                'documents' => function ($query) {
+                    $query->where('is_active', true);
+                },
+                'children' => function ($query) {
+                    $query->where('is_active', true);
+                },
+            ])
             ->orderBy('name')
             ->get();
         

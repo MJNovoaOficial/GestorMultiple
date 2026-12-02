@@ -505,11 +505,13 @@
                                                 dark:text-slate-400
                                             "
                                         >
+                                            {{ $subcategory->children_count }}
+                                            {{ $subcategory->children_count == 1 ? 'carpeta' : 'carpetas' }}
+
+                                            ·
+
                                             {{ $subcategory->documents_count }}
-                                            {{ $subcategory->documents_count == 1
-                                                ? 'documento'
-                                                : 'documentos'
-                                            }}
+                                            {{ $subcategory->documents_count == 1 ? 'documento' : 'documentos' }}
                                         </p>
 
                                         @if($subcategory->last_activity)
